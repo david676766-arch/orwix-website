@@ -1,0 +1,97 @@
+/*
+ * ORVIX design tokens — single source of truth for CSS.
+ * Mirrored in tokens.ts for WebGL / canvas use. Keep both in sync.
+ */
+
+:root {
+  /* Colour — "Ink & Ion" palette */
+  --ink-950: #060709;   /* page ground, the void behind the scene */
+  --ink-900: #0a0b0e;   /* surfaces */
+  --ink-800: #121419;   /* raised surfaces, desk */
+  --ink-700: #1d2027;   /* hairlines on dark */
+  --slate-500: #6d727d; /* secondary text */
+  --slate-300: #aeb3bd; /* body text on dark */
+  --bone-100: #efebe3;  /* primary text, warm white */
+  --ion-400: #7cf5ff;   /* the single signal colour: screens, focus, active states */
+  --ion-600: #2fc9dd;   /* pressed / deep ion */
+  --ember-500: #ff6a3d; /* alerts, and the ember service field */
+  --ember-400: #ff8a5c;
+  --lilac-400: #b9a6ff; /* the video service field */
+  --violet-600: #6f57e8;
+
+  /* Semantic colour */
+  --color-bg: var(--ink-950);
+  --color-surface: var(--ink-900);
+  --color-text: var(--bone-100);
+  --color-text-muted: var(--slate-300);
+  --color-text-subtle: var(--slate-500);
+  --color-line: rgb(239 235 227 / 0.12);
+  --color-accent: var(--ion-400);
+  --color-focus: var(--ion-400);
+
+  /* Typography — one family (Archivo), width used as a design axis */
+  --font-sans: 'Archivo Variable', 'Archivo', 'Roboto Flex Cyrillic', ui-sans-serif, system-ui, sans-serif;
+  --wdth-display: 118%;
+  --wdth-body: 100%;
+
+  /* Type scale — 1.250 major third at display sizes, fluid */
+  --text-xs: 0.75rem;     /* 12 */
+  --text-sm: 0.875rem;    /* 14 */
+  --text-base: 1rem;      /* 16 */
+  --text-lg: 1.25rem;     /* 20 */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  --text-3xl: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem);
+  --text-display: clamp(3.4rem, 1.2rem + 8.4vw, 11.5rem);
+
+  --leading-tight: 0.9;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+
+  --tracking-display: -0.035em;
+  --tracking-label: 0.02em;
+
+  /* Space — 8px base, generous negative space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --max-width: 1600px;
+
+  /* Shape — restrained: hard edges for type, soft radii only for hardware-like objects */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+
+  /* Elevation & glow */
+  --glow-ion: 0 0 24px rgb(124 245 255 / 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 1100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
+
+/* champagne-gold: premium accent for labels, numbers and quiet highlights */
+:root {
+  --gold-300: #ecd9ad;
+  --gold-400: #d9bd86;
+  --gold-500: #b8955c;
+}

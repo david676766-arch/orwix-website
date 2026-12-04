@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Hero. Layers, back to front: backdrop, back scene (rocks and cards), veil,
+   front scene (blurred near rocks), vignette, grain, copy, curtain.
+   ========================================================================== */
+
+.hero {
+  --c-white: #f3f1ea;
+  --c-muted: rgb(243 241 234 / 0.7);
+  --c-ember: #ff8a3d;
+  --c-ink: #040405;
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--c-white);
+  background: var(--c-ink);
+}
+
+/* the ground colour, with a warm ember bloom low on the left and a cool glow top right */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46% 50% at 22% 92%, rgb(255 138 61 / 0.14), transparent 70%),
+    radial-gradient(40% 44% at 88% 8%, rgb(120 140 210 / 0.1), transparent 72%),
+    var(--c-ink);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.stage canvas { pointer-events: none; }
+
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+}
+.front {
+  z-index: 2;
+  filter: blur(6px);
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* darkens the left side, so the headline stays readable over the cards */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(4 4 5 / 0.92) 0%,
+    rgb(4 4 5 / 0.6) 30%,
+    rgb(4 4 5 / 0.12) 58%,
+    transparent 72%
+  );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 62% 42%, transparent 50%, rgb(4 4 5 / 0.7) 100%);
+}
+
+/* a fine film grain, so the dark stone and the photographs sit in one surface */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the no-WebGL fallback: one real photograph, beside the copy */
+.fallback {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(46vw, 680px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transform: translateY(-50%);
+  border-radius: 14px;
+}
+
+/* the copy: left column, editorial, above every layer */
+.copy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 128px var(--gutter) var(--space-16);
+  pointer-events: none;
+}
+.copy > * {
+  pointer-events: auto;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(3.2rem, 6.4vw, 6.8rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--c-white);
+  text-shadow: 0 12px 48px rgb(0 0 0 / 0.55);
+}
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.06em 0;
+}
+.line {
+  display: block;
+}
+
+.lede {
+  margin: var(--space-8) 0 0;
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* primary: a white pill that fills with ember on hover; secondary: a glass outline */
+.primary,
+.secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    color 500ms var(--ease-out),
+    border-color 500ms var(--ease-out),
+    box-shadow 600ms var(--ease-out);
+}
+.primary {
+  background: var(--c-white);
+  color: #070707;
+  isolation: isolate;
+}
+.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(95deg, #ffb27a, var(--c-ember));
+  transform: translateX(-101%);
+  transition: transform 600ms var(--ease-out);
+}
+.primary:hover::before {
+  transform: translateX(0);
+}
+.primary:hover {
+  box-shadow: 0 18px 46px rgb(255 138 61 / 0.35);
+}
+
+.secondary {
+  border: 1px solid rgb(243 241 234 / 0.28);
+  color: var(--c-white);
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(10px);
+}
+.secondary:hover {
+  border-color: var(--c-white);
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.35);
+}
+
+/* the five services, stated plainly: what ORVIX sells */
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.caption {
+  margin: var(--space-6) 0 0;
+  font-size: 12px;
+  color: rgb(243 241 234 / 0.5);
+}
+
+/* scroll cue: a track with a dot that travels, and a label */
+.scroll {
+  position: absolute;
+  z-index: 5;
+  right: var(--gutter);
+  bottom: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--c-muted);
+  text-decoration: none;
+}
+.scrollTrack {
+  position: relative;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: rgb(243 241 234 / 0.2);
+}
+.scrollDot {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 18px;
+  background: var(--c-ember);
+  animation: scrollDot 2.2s var(--ease-in-out) infinite;
+}
+.scrollLabel {
+  color: var(--c-white);
+}
+@keyframes scrollDot {
+  0% {
+    transform: translateY(-100%);
+  }
+  70%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+/* the curtain: covers the scene on load, then lifts */
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--c-ink);
+  pointer-events: none;
+}
+
+/* portrait screens: the cards gather above, and the copy sits in the lower part */
+@media (max-aspect-ratio: 9/10) {
+  .copy {
+    justify-content: flex-end;
+    padding: 0 var(--gutter) 96px;
+  }
+  .veil {
+    background: linear-gradient(
+      to top,
+      rgb(4 4 5 / 0.97) 0%,
+      rgb(4 4 5 / 0.78) 42%,
+      rgb(4 4 5 / 0.18) 70%,
+      transparent 100%
+    );
+  }
+  .title {
+    font-size: clamp(2rem, 9.4vw, 4rem);
+  }
+  .lede {
+    font-size: 15px;
+    margin-top: var(--space-6);
+  }
+  .actions {
+    margin-top: var(--space-6);
+  }
+  .primary,
+  .secondary {
+    height: 50px;
+    padding: 0 22px;
+    font-size: 14px;
+  }
+  .services,
+  .scroll {
+    display: none;
+  }
+  .fallback {
+    width: 110vw;
+    top: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollDot {
+    animation: none;
+  }
+}

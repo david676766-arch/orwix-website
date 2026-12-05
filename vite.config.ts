@@ -1,3 +1,5 @@
+import { rmSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
@@ -28,20 +30,32 @@ function siteSettings() {
 function seo(single: boolean): Plugin {
   const site = siteSettings()
   const today = new Date().toISOString().slice(0, 10)
+  let outDir = 'dist'
+  let root = process.cwd()
   return {
     name: 'orwix-seo',
+    configResolved(config) {
+      outDir = config.build.outDir
+      root = config.root
+    },
     transformIndexHtml(html) {
       return html
         .replaceAll('__SITE_URL__', site.url)
         .replace('__ROBOTS__', site.indexable ? 'index, follow' : 'noindex, nofollow')
     },
-    generateBundle() {
+    // Runs after public/ is copied, so these files always match the build's environment.
+    // public/robots.txt and public/sitemap.xml are the production copies used by the dev server.
+    writeBundle() {
       if (single) return
+      const dir = resolve(root, outDir)
       const robots = site.indexable
         ? `User-agent: *\nAllow: /\nDisallow: /*?system\n\nSitemap: ${site.url}/sitemap.xml\n`
         : 'User-agent: *\nDisallow: /\n'
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots })
-      if (!site.indexable) return
+      writeFileSync(join(dir, 'robots.txt'), robots)
+      if (!site.indexable) {
+        rmSync(join(dir, 'sitemap.xml'), { force: true })
+        return
+      }
       const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -54,7 +68,7 @@ function seo(single: boolean): Plugin {
         '</urlset>',
         '',
       ].join('\n')
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap })
+      writeFileSync(join(dir, 'sitemap.xml'), sitemap)
     },
   }
 }

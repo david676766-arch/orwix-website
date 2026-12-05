@@ -7,7 +7,7 @@ import { toWorld, type Frame } from './layout'
 import { cardRects, cinematic } from './cinematic'
 
 // development only: exposes the projected card rectangles to the browser checks
-if (import.meta.env.DEV) (window as unknown as { __orvixCardRects?: unknown }).__orvixCardRects = cardRects
+if (import.meta.env.DEV) (window as unknown as { __orwixCardRects?: unknown }).__orwixCardRects = cardRects
 
 /** One place on screen where a card lives and cycles. Positions are normalised (see layout.ts). */
 export type CardSlot = {

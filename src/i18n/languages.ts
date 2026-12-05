@@ -9,7 +9,7 @@ export const LANGUAGE_OPTIONS: { code: Lang; short: string; name: string }[] = [
 
 export const DEFAULT_LANG: Lang = 'en'
 
-const STORAGE_KEY = 'orvix-lang'
+const STORAGE_KEY = 'orwix-lang'
 
 function isLang(value: unknown): value is Lang {
   return (LANGS as readonly unknown[]).includes(value)

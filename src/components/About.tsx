@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n/useI18n'
 
-/** About ORVIX: a bold statement, a technology orbit, and three pillars. No invented clients or figures. */
+/** About ORWIX: a bold statement, a technology orbit, and three pillars. No invented clients or figures. */
 export function About() {
   const { m } = useI18n()
   const a = m.about
@@ -24,7 +24,7 @@ export function About() {
           <div className="orbit">
             <span className="orbit__ring orbit__ring--a" />
             <span className="orbit__ring orbit__ring--b" />
-            <span className="orbit__core">ORVIX</span>
+            <span className="orbit__core">ORWIX</span>
             <span className="orbit__node n1">{a.nodes.web}</span>
             <span className="orbit__node n2">{a.nodes.ads}</span>
             <span className="orbit__node n3">{a.nodes.film}</span>

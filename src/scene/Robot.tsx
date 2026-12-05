@@ -7,7 +7,7 @@ import { palette } from '../design/tokens'
 import { pointer, robot } from './state'
 
 /*
- * ORVIX robot: a procedural articulated 3D figure built from geometry.
+ * ORWIX robot: a procedural articulated 3D figure built from geometry.
  * No external model is loaded. Joints: head, neck, shoulders, elbows, wrists, fingers.
  */
 

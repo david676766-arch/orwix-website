@@ -2,7 +2,7 @@ import { palette } from '../design/tokens'
 
 /*
  * Procedural "website interfaces" drawn onto monitor screens.
- * Each scene represents one ORVIX service: web development, digital
+ * Each scene represents one ORWIX service: web development, digital
  * advertising, video production. Drawn on a 2D canvas, uploaded as a texture.
  */
 
@@ -31,7 +31,7 @@ function drawChrome(ctx: CanvasRenderingContext2D, w: number, h: number, label: 
   ctx.fillStyle = palette.bone100
   ctx.font = font(800, bar * 0.42)
   ctx.textBaseline = 'middle'
-  ctx.fillText('ORVIX', w * 0.03, bar / 2)
+  ctx.fillText('ORWIX', w * 0.03, bar / 2)
   ctx.fillStyle = palette.slate500
   ctx.font = font(500, bar * 0.34)
   ctx.textAlign = 'right'
@@ -287,7 +287,7 @@ export function timelineDraw(): ScreenDraw {
     ctx.fillStyle = palette.bone100
     ctx.font = font(800, h * 0.045)
     ctx.textBaseline = 'middle'
-    ctx.fillText('ORVIX  ·  Sequence 01', w * 0.02, h * 0.035)
+    ctx.fillText('ORWIX  ·  Sequence 01', w * 0.02, h * 0.035)
     ctx.fillStyle = palette.ion400
     ctx.fillRect(w * 0.78, h * 0.02, w * 0.06, h * 0.03)
     // preview pane with a moving light

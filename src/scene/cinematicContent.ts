@@ -4,7 +4,7 @@ import type { CardSlot } from './CardField'
  * Content of the cinematic hero: the photographs, where each card rests, and the rock
  * formations. Positions are normalised screen coordinates (see layout.ts).
  *
- * The photographs are licensed (Unsplash, and ORVIX's own licensed set; see docs/PHOTO_CREDITS.md).
+ * The photographs are licensed (Unsplash, and ORWIX's own licensed set; see docs/PHOTO_CREDITS.md).
  * They illustrate the services. They are not client work, and the page says so.
  */
 

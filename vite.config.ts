@@ -9,22 +9,18 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 // file (JS, CSS and fonts inlined) that opens from disk or from a sandboxed
 // preview without module-loading or CORS requirements.
 
-const LOCAL_SITE = 'http://localhost:4173'
+// The canonical public address of the site. Canonical, Open Graph and sitemap links are
+// absolute, so they are fixed at build time. SITE_URL overrides it (for example a staging domain).
+const CANONICAL_SITE = 'https://www.orwix.studio'
 
-/**
- * The public address of the site. Canonical, Open Graph and sitemap links must be
- * absolute, so they are fixed at build time: SITE_URL first, then the production
- * domain Vercel exposes to builds, then a local placeholder that marks the build noindex.
- */
 function siteSettings() {
-  const explicit = process.env.SITE_URL?.trim() ?? ''
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ?? ''
-  const fromEnv = explicit || (vercel ? (vercel.startsWith('http') ? vercel : `https://${vercel}`) : '')
-  // only the production deployment may be indexed: previews and unconfigured builds stay out of search
-  const indexable = fromEnv !== '' && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
+  const explicit = process.env.SITE_URL?.trim().replace(/\/+$/, '') ?? ''
+  const vercelEnv = process.env.VERCEL_ENV?.trim() ?? ''
+  // Only the production deployment on Vercel is indexed. Previews, and local builds
+  // outside Vercel, stay noindex unless SITE_URL is set explicitly.
+  const indexable = vercelEnv ? vercelEnv === 'production' : explicit !== ''
   return {
-    url: (fromEnv || LOCAL_SITE).replace(/\/+$/, ''),
-    configured: fromEnv !== '',
+    url: explicit || CANONICAL_SITE,
     indexable,
   }
 }
@@ -33,14 +29,7 @@ function seo(single: boolean): Plugin {
   const site = siteSettings()
   const today = new Date().toISOString().slice(0, 10)
   return {
-    name: 'orvix-seo',
-    buildStart() {
-      if (!site.configured) {
-        this.warn(
-          `SITE_URL is not set: canonical, Open Graph and sitemap use ${LOCAL_SITE}, and the build is marked noindex. Set SITE_URL to the public address before publishing.`,
-        )
-      }
-    },
+    name: 'orwix-seo',
     transformIndexHtml(html) {
       return html
         .replaceAll('__SITE_URL__', site.url)

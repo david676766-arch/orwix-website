@@ -44,7 +44,7 @@ export function DesignSystem() {
     <main style={{ background: 'var(--color-bg)', minHeight: '100svh', color: 'var(--color-text)' }}>
       <header style={{ ...section, borderTop: 'none', paddingBottom: 'var(--space-8)' }}>
         <a href="/" style={{ fontWeight: 800, fontStretch: '125%', fontSize: 'var(--text-lg)' }}>
-          ORVIX
+          ORWIX
         </a>
         <h1 style={{ fontSize: 'var(--text-3xl)', fontWeight: 900, fontStretch: '118%', margin: 'var(--space-8) 0 0', letterSpacing: 'var(--tracking-display)' }}>
           Design system

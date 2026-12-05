@@ -20,12 +20,12 @@ Set these in the Vercel project settings, not in the repository.
 
 | Name | Example | Purpose |
 | --- | --- | --- |
-| `SITE_URL` | `https://your-domain.example` | Absolute addresses for the canonical link, Open Graph and Twitter images, `robots.txt` and `sitemap.xml`. Set it to the final public domain. |
+| `SITE_URL` | `https://www.orwix.studio` (default in `vite.config.ts`) | Absolute addresses for the canonical link, Open Graph and Twitter images, `robots.txt` and `sitemap.xml`. Only needed to override the default, for example for a staging domain. |
 | `VITE_CONTACT_ENDPOINT` | `https://your-domain.example/api/contact` | Where the contact form posts. Until it is set, the form shows the mail link instead of sending. See `docs/CONTACT_BACKEND.md`. |
 
-Without `SITE_URL`, Vercel's production domain is used when Vercel provides it at build time. Without either, the build uses a local placeholder and is marked `noindex`, so an unconfigured build is not indexed by search engines.
+The canonical domain is `https://www.orwix.studio`. Only the Vercel production deployment is indexable. Preview deployments and local builds are `noindex`, and disallow all crawling, unless `SITE_URL` is set outside Vercel.
 
-Preview deployments are always `noindex` and disallow all crawling.
+`vercel.json` redirects `orwix.studio` (without `www`) to `https://www.orwix.studio` with a permanent 301. Attach both domains to the project in Vercel, with `www` as the primary one.
 
 ## What the build produces
 
@@ -35,7 +35,8 @@ Preview deployments are always `noindex` and disallow all crawling.
 
 ## Before the first public launch
 
-1. Set `SITE_URL` to the final domain and check the build log for the warning about it.
+1. Attach `www.orwix.studio` (primary) and `orwix.studio` to the Vercel project, and confirm the domain is verified.
 2. Set `VITE_CONTACT_ENDPOINT` once the backend exists, or accept that the form only shows the mail link.
 3. Confirm the legal pages (privacy policy and, for German visitors, the imprint) and link them from the site.
-4. Open `<your-domain>/robots.txt` and `<your-domain>/sitemap.xml` after the deployment and check them.
+4. After the deployment, open `https://www.orwix.studio/robots.txt` and `https://www.orwix.studio/sitemap.xml` and check them. Then check that `https://orwix.studio/` redirects to `https://www.orwix.studio/`.
+5. In Google Search Console, add the property `https://www.orwix.studio/`, verify it, and submit `https://www.orwix.studio/sitemap.xml`. Use URL inspection on the home page to request indexing.

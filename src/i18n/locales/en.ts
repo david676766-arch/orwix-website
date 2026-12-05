@@ -2,11 +2,11 @@ import type { Messages } from '../messages'
 
 export const en: Messages = {
   meta: {
-    title: 'ORVIX — We build digital futures',
-    description: 'ORVIX is a digital creative studio: website development, digital advertising and video production.',
+    title: 'ORWIX — We build digital futures',
+    description: 'ORWIX is a digital creative studio: website development, digital advertising and video production.',
   },
   nav: {
-    home: 'ORVIX home',
+    home: 'ORWIX home',
     primary: 'Primary',
     open: 'Open menu',
     close: 'Close menu',
@@ -115,7 +115,7 @@ export const en: Messages = {
   work: {
     kicker: 'Selected work · concept projects',
     title: ['Concept', 'projects.'],
-    note: 'Concept projects: fictional brands made to show how ORVIX presents its work. No real clients, testimonials or results are claimed.',
+    note: 'Concept projects: fictional brands made to show how ORWIX presents its work. No real clients, testimonials or results are claimed.',
     conceptTag: 'Concept project, fictional',
     open: 'Open case study',
     close: 'Close case study',
@@ -164,7 +164,7 @@ export const en: Messages = {
     },
   },
   about: {
-    kicker: 'About ORVIX',
+    kicker: 'About ORWIX',
     title: ['A digital', 'creative studio.'],
     lead: 'We are designers, developers, motion artists and filmmakers. We build the websites, campaigns and films that brands rely on when the stakes are high.',
     pillars: [
@@ -216,7 +216,7 @@ export const en: Messages = {
       over40k: '€40k +',
       unsure: 'Not sure yet',
     },
-    consent: 'I agree that ORVIX may contact me about this enquiry.',
+    consent: 'I agree that ORWIX may contact me about this enquiry.',
     submit: 'Send project request',
     sending: 'Sending…',
     errors: {
@@ -233,13 +233,13 @@ export const en: Messages = {
     },
   },
   footer: {
-    logo: 'ORVIX, back to top',
+    logo: 'ORWIX, back to top',
     studio: 'DIGITAL CREATIVE STUDIO',
     tagline: 'WE BUILD DIGITAL FUTURES.',
     navLabel: 'Footer',
-    copyright: '© 2026 ORVIX. All Rights Reserved.',
+    copyright: '© 2026 ORWIX. All Rights Reserved.',
     top: 'Back to top ↑',
     credits:
-      '3D laptop model: “MacBook Pro M3 16-inch 2024” by jackbaeten, CC-BY 4.0 (sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4), rigged and modified by William Laverty via rigged-macbook-3d (MIT). MacBook is a trademark of Apple Inc.; ORVIX is not affiliated with Apple.',
+      '3D laptop model: “MacBook Pro M3 16-inch 2024” by jackbaeten, CC-BY 4.0 (sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4), rigged and modified by William Laverty via rigged-macbook-3d (MIT). MacBook is a trademark of Apple Inc.; ORWIX is not affiliated with Apple.',
   },
 }

@@ -2,11 +2,11 @@ import type { Messages } from '../messages'
 
 export const de: Messages = {
   meta: {
-    title: 'ORVIX — Wir bauen digitale Zukunft',
-    description: 'ORVIX ist ein digitales Kreativstudio für Webentwicklung, digitale Werbung und Videoproduktion.',
+    title: 'ORWIX — Wir bauen digitale Zukunft',
+    description: 'ORWIX ist ein digitales Kreativstudio für Webentwicklung, digitale Werbung und Videoproduktion.',
   },
   nav: {
-    home: 'ORVIX, zum Anfang',
+    home: 'ORWIX, zum Anfang',
     primary: 'Hauptnavigation',
     open: 'Menü öffnen',
     close: 'Menü schließen',
@@ -115,7 +115,7 @@ export const de: Messages = {
   work: {
     kicker: 'Ausgewählte Arbeiten · Konzeptprojekte',
     title: ['Konzep\u00ADtionelle', 'Projekte.'],
-    note: 'Konzeptprojekte: fiktive Marken, die zeigen, wie ORVIX seine Arbeit präsentiert. Wir behaupten keine echten Kunden, Referenzen oder Ergebnisse.',
+    note: 'Konzeptprojekte: fiktive Marken, die zeigen, wie ORWIX seine Arbeit präsentiert. Wir behaupten keine echten Kunden, Referenzen oder Ergebnisse.',
     conceptTag: 'Konzeptprojekt, fiktiv',
     open: 'Fallstudie öffnen',
     close: 'Fallstudie schließen',
@@ -164,7 +164,7 @@ export const de: Messages = {
     },
   },
   about: {
-    kicker: 'Über ORVIX',
+    kicker: 'Über ORWIX',
     title: ['Ein digitales', 'Kreativ\u00ADstudio.'],
     lead: 'Wir sind Designer, Entwickler, Motion-Artists und Filmemacher. Wir entwickeln die Websites, Kampagnen und Filme, auf die sich Marken verlassen, wenn viel auf dem Spiel steht.',
     pillars: [
@@ -216,7 +216,7 @@ export const de: Messages = {
       over40k: 'Über 40.000 €',
       unsure: 'Noch unklar',
     },
-    consent: 'Ich bin einverstanden, dass ORVIX mich zu dieser Anfrage kontaktieren darf.',
+    consent: 'Ich bin einverstanden, dass ORWIX mich zu dieser Anfrage kontaktieren darf.',
     submit: 'Projektanfrage senden',
     sending: 'Wird gesendet…',
     errors: {
@@ -233,13 +233,13 @@ export const de: Messages = {
     },
   },
   footer: {
-    logo: 'ORVIX, zum Seitenanfang',
+    logo: 'ORWIX, zum Seitenanfang',
     studio: 'DIGITALES KREATIVSTUDIO',
     tagline: 'WIR BAUEN DIGITALE ZUKUNFT.',
     navLabel: 'Fußzeilen-Navigation',
-    copyright: '© 2026 ORVIX. Alle Rechte vorbehalten.',
+    copyright: '© 2026 ORWIX. Alle Rechte vorbehalten.',
     top: 'Nach oben ↑',
     credits:
-      '3D-Laptop-Modell: „MacBook Pro M3 16-inch 2024“ von jackbaeten, CC-BY 4.0 (sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4), Rigging und Bearbeitung von William Laverty über rigged-macbook-3d (MIT). MacBook ist eine Marke der Apple Inc.; ORVIX ist nicht mit Apple verbunden.',
+      '3D-Laptop-Modell: „MacBook Pro M3 16-inch 2024“ von jackbaeten, CC-BY 4.0 (sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4), Rigging und Bearbeitung von William Laverty über rigged-macbook-3d (MIT). MacBook ist eine Marke der Apple Inc.; ORWIX ist nicht mit Apple verbunden.',
   },
 }

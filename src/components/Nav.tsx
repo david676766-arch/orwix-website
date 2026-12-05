@@ -15,7 +15,7 @@ export function Nav() {
   return (
     <header className="site-nav">
       <a className="site-nav__wordmark" href="#top" aria-label={n.home} onClick={close}>
-        ORVIX
+        ORWIX
       </a>
 
       <div className="site-nav__end">

@@ -1,5 +1,5 @@
 /*
- * ORVIX design tokens for WebGL and canvas.
+ * ORWIX design tokens for WebGL and canvas.
  * Values mirror src/design/tokens.css — change both together.
  */
 export const palette = {

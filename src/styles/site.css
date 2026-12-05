@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ORVIX site styles — layout and components shared across sections.
+   ORWIX site styles — layout and components shared across sections.
    Tokens live in src/design/tokens.css. Hero-only styles live in Hero.module.css.
    ========================================================================== */
 
@@ -634,7 +634,7 @@
 .svc__floats--video { top: 6%; height: 44%; }
 .banner.glass-free { backdrop-filter: none; }
 
-/* ORVIX process timeline: vertical on phones, horizontal on desktop */
+/* ORWIX process timeline: vertical on phones, horizontal on desktop */
 @media (min-width: 1101px) {
   .process__timeline .process__line, .process__timeline .process__progress { top: 0; left: 0; width: 100%; height: 1px; }
   .process__timeline .process__progress { transform-origin: left; transform: scaleX(0); }

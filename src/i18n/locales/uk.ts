@@ -2,11 +2,11 @@ import type { Messages } from '../messages'
 
 export const uk: Messages = {
   meta: {
-    title: 'ORVIX — Ми будуємо цифрове майбутнє',
-    description: 'ORVIX — цифрова креативна студія: розробка сайтів, цифрова реклама та відеовиробництво.',
+    title: 'ORWIX — Ми будуємо цифрове майбутнє',
+    description: 'ORWIX — цифрова креативна студія: розробка сайтів, цифрова реклама та відеовиробництво.',
   },
   nav: {
-    home: 'ORVIX, на початок',
+    home: 'ORWIX, на початок',
     primary: 'Головна навігація',
     open: 'Відкрити меню',
     close: 'Закрити меню',
@@ -115,7 +115,7 @@ export const uk: Messages = {
   work: {
     kicker: 'Вибрані роботи · концептуальні проєкти',
     title: ['Концеп\u00ADтуальні', 'проєкти.'],
-    note: 'Концептуальні проєкти: вигадані бренди, створені, щоб показати, як ORVIX презентує свої роботи. Ми не заявляємо про реальних клієнтів, відгуки чи результати.',
+    note: 'Концептуальні проєкти: вигадані бренди, створені, щоб показати, як ORWIX презентує свої роботи. Ми не заявляємо про реальних клієнтів, відгуки чи результати.',
     conceptTag: 'Концептуальний проєкт, вигаданий',
     open: 'Відкрити кейс',
     close: 'Закрити кейс',
@@ -164,7 +164,7 @@ export const uk: Messages = {
     },
   },
   about: {
-    kicker: 'Про ORVIX',
+    kicker: 'Про ORWIX',
     title: ['Цифрова', 'креативна студія.'],
     lead: 'Ми дизайнери, розробники, моушн-художники та кінематографісти. Створюємо сайти, кампанії та фільми, на які бренди покладаються, коли ставки високі.',
     pillars: [
@@ -216,7 +216,7 @@ export const uk: Messages = {
       over40k: 'понад €40 тис.',
       unsure: 'Поки не знаю',
     },
-    consent: 'Я погоджуюся, що ORVIX може зв’язатися зі мною щодо цього запиту.',
+    consent: 'Я погоджуюся, що ORWIX може зв’язатися зі мною щодо цього запиту.',
     submit: 'Надіслати запит на проєкт',
     sending: 'Надсилаємо…',
     errors: {
@@ -233,13 +233,13 @@ export const uk: Messages = {
     },
   },
   footer: {
-    logo: 'ORVIX, на початок',
+    logo: 'ORWIX, на початок',
     studio: 'ЦИФРОВА КРЕАТИВНА СТУДІЯ',
     tagline: 'МИ БУДУЄМО ЦИФРОВЕ МАЙБУТНЄ.',
     navLabel: 'Нижнє меню',
-    copyright: '© 2026 ORVIX. Усі права захищено.',
+    copyright: '© 2026 ORWIX. Усі права захищено.',
     top: 'Нагору ↑',
     credits:
-      '3D-модель ноутбука: «MacBook Pro M3 16-inch 2024», автор jackbaeten, CC-BY 4.0 (sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4). Риг і модифікація: William Laverty, rigged-macbook-3d (MIT). MacBook — торговий знак Apple Inc.; ORVIX не пов’язаний із Apple.',
+      '3D-модель ноутбука: «MacBook Pro M3 16-inch 2024», автор jackbaeten, CC-BY 4.0 (sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4). Риг і модифікація: William Laverty, rigged-macbook-3d (MIT). MacBook — торговий знак Apple Inc.; ORWIX не пов’язаний із Apple.',
   },
 }

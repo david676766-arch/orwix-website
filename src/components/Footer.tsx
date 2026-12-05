@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__top">
         <div className="site-footer__brand">
-          <a className="site-footer__logo" href="#top" aria-label={f.logo}>ORVIX</a>
+          <a className="site-footer__logo" href="#top" aria-label={f.logo}>ORWIX</a>
           <p className="site-footer__studio">{f.studio}</p>
           <p className="site-footer__tagline">{f.tagline}</p>
         </div>

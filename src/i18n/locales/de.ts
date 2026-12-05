@@ -2,8 +2,8 @@ import type { Messages } from '../messages'
 
 export const de: Messages = {
   meta: {
-    title: 'ORWIX — Wir bauen digitale Zukunft',
-    description: 'ORWIX ist ein digitales Kreativstudio für Webentwicklung, digitale Werbung und Videoproduktion.',
+    title: 'ORWIX — Digital Creative Agency | Websites, Advertising & Video',
+    description: 'ORWIX ist eine digitale Kreativagentur: Webentwicklung und Webdesign, digitale Werbung, Videoproduktion und KI-Video.',
   },
   nav: {
     home: 'ORWIX, zum Anfang',
@@ -32,7 +32,7 @@ export const de: Messages = {
       web: {
         label: 'Webentwicklung',
         title: ['Webseiten', 'Entwicklung'],
-        body: 'Wir gestalten hochwertige digitale Erlebnisse, moderne Websites und leistungsstarke Webplattformen.',
+        body: 'Wir gestalten hochwertige digitale Erlebnisse, moderne Websites, Webdesign und leistungsstarke Webplattformen.',
         cta: 'Projekt für Webentwicklung starten →',
         mainAlt: 'Ein dunkler Studioschreibtisch mit iMac, der ein Website-Design zeigt, neben einer Lampe',
         insetAlt: 'Ein iMac und ein iPad mit Landingpage-Designs auf einem weißen Schreibtisch',

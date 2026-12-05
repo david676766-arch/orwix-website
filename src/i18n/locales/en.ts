@@ -2,8 +2,8 @@ import type { Messages } from '../messages'
 
 export const en: Messages = {
   meta: {
-    title: 'ORWIX — We build digital futures',
-    description: 'ORWIX is a digital creative studio: website development, digital advertising and video production.',
+    title: 'ORWIX — Digital Creative Agency | Websites, Advertising & Video',
+    description: 'ORWIX is a digital creative agency: website development and web design, digital advertising, video production and AI video.',
   },
   nav: {
     home: 'ORWIX home',
@@ -32,7 +32,7 @@ export const en: Messages = {
       web: {
         label: 'Website development',
         title: ['Website', 'development'],
-        body: 'We create premium digital experiences, modern websites and high-performance web platforms.',
+        body: 'We create premium digital experiences, modern websites, web design and high-performance web platforms.',
         cta: 'Start a website development project →',
         mainAlt: 'A dark studio desk with an iMac showing a website design beside a lamp',
         insetAlt: 'An iMac and iPad displaying landing-page designs on a white desk',
